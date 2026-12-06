@@ -70,6 +70,12 @@ public class VaultActivity extends Activity {
     }
 
     @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        if (isFinishing()) store.lock();
+    }
+
+    @Override
     protected void onResume() {
         super.onResume();
         if (!store.isOpen()) {
