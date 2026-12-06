@@ -29,6 +29,7 @@ public class MainActivity extends Activity {
 
     private TextView display;
     private final StringBuilder expr = new StringBuilder();
+    private boolean justEvaluated = false;
     private VaultPrefs prefs;
     private boolean setupShown = false;
 
@@ -122,6 +123,7 @@ public class MainActivity extends Activity {
         switch (k) {
             case "C":
                 expr.setLength(0);
+                justEvaluated = false;
                 update();
                 return;
             case "⌫":
@@ -153,6 +155,10 @@ public class MainActivity extends Activity {
     }
 
     private void append(String k) {
+        if (justEvaluated) {
+            justEvaluated = false;
+            if (!".".equals(k) && !"%".equals(k)) expr.setLength(0);
+        }
         if (expr.length() >= 24) return;
         if (".".equals(k)) {
             String tail = trailingNumber();
@@ -178,8 +184,9 @@ public class MainActivity extends Activity {
             }
             return;
         }
+        justEvaluated = false;
         char last = expr.charAt(expr.length() - 1);
-        String ops = "+-*/%";
+        String ops = "+-*/";
         if (ops.indexOf(last) >= 0) {
             if ("-".equals(op) && last != '-') {
                 expr.append(op);
@@ -238,7 +245,8 @@ public class MainActivity extends Activity {
         String result = Calc.eval(raw);
         display.setText(result);
         expr.setLength(0);
-        if (!"خطأ".equals(result)) expr.append(result);
+        justEvaluated = !"خطأ".equals(result);
+        if (justEvaluated) expr.append(result);
     }
 
     private boolean tryUnlock(String code) {
