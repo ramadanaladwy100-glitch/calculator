@@ -18,6 +18,7 @@ import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowManager;
+import android.widget.AbsListView;
 import android.widget.AdapterView;
 import android.widget.BaseAdapter;
 import android.widget.EditText;
@@ -50,6 +51,7 @@ public class VaultActivity extends Activity {
     private String tab = TAB_IMAGES;
     private MediaAdapter mediaAdapter;
     private AppsAdapter appsAdapter;
+    private int cellSize = 0;
 
     @Override
     protected void onCreate(Bundle b) {
@@ -61,6 +63,8 @@ public class VaultActivity extends Activity {
             return;
         }
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
+        cellSize = (getResources().getDisplayMetrics().widthPixels
+                - Ui.dp(this, 24) - Ui.dp(this, 12)) / 3;
         setContentView(build());
         refresh();
     }
@@ -504,6 +508,7 @@ public class VaultActivity extends Activity {
         @Override
         public View getView(int pos, View reuse, ViewGroup parent) {
             FrameLayout cell = new FrameLayout(VaultActivity.this);
+            cell.setLayoutParams(new AbsListView.LayoutParams(cellSize, cellSize));
             ImageView iv = new ImageView(VaultActivity.this);
             iv.setScaleType(ImageView.ScaleType.CENTER_CROP);
             iv.setBackground(Ui.round(Ui.CARD, Ui.dp(VaultActivity.this, 10)));
@@ -550,6 +555,7 @@ public class VaultActivity extends Activity {
             LinearLayout cell = new LinearLayout(VaultActivity.this);
             cell.setOrientation(LinearLayout.VERTICAL);
             cell.setGravity(Gravity.CENTER);
+            cell.setLayoutParams(new AbsListView.LayoutParams(cellSize, cellSize));
 
             ImageView icon = new ImageView(VaultActivity.this);
             icon.setScaleType(ImageView.ScaleType.FIT_CENTER);
